@@ -1,0 +1,453 @@
+# Awaab's Law: time limits for social landlords to investigate hazards and make
+# homes safe. Every version of every rule, oldest first.
+#
+# Format: schema/rule-pack.schema.json. How to change a rule:
+# docs/how-to-add-a-rule.md (milestone 3). Never change a timescale, date or
+# hazard list without a steward's agreement and a note of who checked it.
+
+family: awaab
+title: Awaab’s Law
+jurisdiction: england
+
+rules:
+  - id: awaab.emergency
+    version: 1
+    label: "Awaab’s Law: investigate and make safe"
+    short_label: Make safe
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: all
+    starts:
+      code: aware_of_hazard
+      text: When the landlord becomes aware of a potential emergency hazard
+      event: the landlord became aware of the hazard
+    duration: { value: 24, unit: hours }
+    starts_next_day: false
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: [awaab.significant.summary, awaab.significant.safety_work, awaab.supplementary.begin, awaab.supplementary.start]
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: Regulation 5 (the 24-hour emergency action period)
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: null
+        ohom_register_id: awaabs-law
+    ohom_activities: ["01.6.1", "11.4.1", "11.4.2", "11.5.4"]
+    change_note: null
+    review: null
+
+  - id: awaab.emergency.safety_work
+    version: 1
+    label: "Awaab’s Law: make safe an emergency hazard found by an investigation"
+    short_label: Make emergency safe
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: all
+    starts:
+      code: investigation_concluded
+      text: When an investigation finds an emergency hazard and the safety work it needs
+      event: the investigation that found the emergency hazard was completed
+    duration: { value: 24, unit: hours }
+    starts_next_day: false
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: "Regulation 5, condition 2 (the 24-hour emergency action period)"
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: null
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.4.1", "11.4.2", "11.5.4"]
+    change_note: null
+    review: null
+
+  - id: awaab.significant.investigate
+    version: 1
+    label: "Awaab’s Law: investigate significant hazard"
+    short_label: Investigate hazard
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: [damp_mould]
+    starts:
+      code: aware_of_hazard
+      text: When the landlord becomes aware of a potential significant hazard
+      event: the landlord became aware of the hazard
+    duration: { value: 10, unit: working_days }
+    starts_next_day: true
+    effective_from: "2025-10-27"
+    effective_to: "2026-11-30"
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: [awaab.significant.summary, awaab.significant.safety_work, awaab.emergency.safety_work, awaab.supplementary.begin, awaab.supplementary.start]
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: Regulation 6 (the standard investigation period)
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 5.1.1 (standard investigations)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.1", "11.5.2", "11.5.4"]
+    change_note: "Phase 1: significant hazards from damp and mould only."
+    review: null
+
+  - id: awaab.significant.investigate
+    version: 2
+    label: "Awaab’s Law: investigate significant hazard"
+    short_label: Investigate hazard
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards:
+        - damp_mould
+        - excess_cold
+        - excess_heat
+        - electrical
+        - fire_explosion
+        - falls
+        - structural_collapse
+        - domestic_hygiene_pests
+    starts:
+      code: aware_of_hazard
+      text: When the landlord becomes aware of a potential significant hazard
+      event: the landlord became aware of the hazard
+    duration: { value: 10, unit: working_days }
+    starts_next_day: true
+    effective_from: "2026-11-30"
+    effective_to: null
+    supersedes: 1
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: [awaab.significant.summary, awaab.significant.safety_work, awaab.emergency.safety_work, awaab.supplementary.begin, awaab.supplementary.start]
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: Regulation 6 (the standard investigation period)
+        ohom_register_id: awaabs-law
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) (Amendment) Regulations 2026
+        url: https://www.legislation.gov.uk/uksi/2026/1195/contents/made
+        section: Regulation 3 (adds the Phase 2 hazards)
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 5.1.1 (standard investigations)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.1", "11.5.2", "11.5.4", "12.9.1"]
+    change_note: "Phase 2 adds electrical, falls, fire and explosion, excess cold, excess heat, structural collapse, and domestic hygiene (including pests, sanitation and drainage). Timescales unchanged. Phase 2 also changed the meaning of a significant hazard: one a reasonable landlord would make safe within 15 working days."
+    review: null
+
+  - id: awaab.significant.inspection_requested
+    version: 1
+    label: "Awaab’s Law: investigate when the tenant asks for an inspection"
+    short_label: Investigate with inspection
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: [damp_mould]
+    starts:
+      code: physical_inspection_requested
+      text: When the tenant asks for a physical inspection before the investigation is finished
+      event: the tenant asked for a physical inspection
+    duration: { value: 10, unit: working_days }
+    starts_next_day: true
+    effective_from: "2025-10-27"
+    effective_to: "2026-11-30"
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: [awaab.significant.summary, awaab.significant.safety_work, awaab.emergency.safety_work, awaab.supplementary.begin, awaab.supplementary.start]
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: "Regulation 6 (the extended investigation period)"
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 5.1.1 (standard investigations)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.2", "11.5.4"]
+    change_note: "Phase 1: significant hazards from damp and mould only."
+    review: null
+
+  - id: awaab.significant.inspection_requested
+    version: 2
+    label: "Awaab’s Law: investigate when the tenant asks for an inspection"
+    short_label: Investigate with inspection
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards:
+        - damp_mould
+        - excess_cold
+        - excess_heat
+        - electrical
+        - fire_explosion
+        - falls
+        - structural_collapse
+        - domestic_hygiene_pests
+    starts:
+      code: physical_inspection_requested
+      text: When the tenant asks for a physical inspection before the investigation is finished
+      event: the tenant asked for a physical inspection
+    duration: { value: 10, unit: working_days }
+    starts_next_day: true
+    effective_from: "2026-11-30"
+    effective_to: null
+    supersedes: 1
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: [awaab.significant.summary, awaab.significant.safety_work, awaab.emergency.safety_work, awaab.supplementary.begin, awaab.supplementary.start]
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: "Regulation 6 (the extended investigation period)"
+        ohom_register_id: awaabs-law
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) (Amendment) Regulations 2026
+        url: https://www.legislation.gov.uk/uksi/2026/1195/contents/made
+        section: Regulation 3 (adds the Phase 2 hazards)
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 5.1.1 (standard investigations)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.2", "11.5.4", "12.9.1"]
+    change_note: "Phase 2 adds electrical, falls, fire and explosion, excess cold, excess heat, structural collapse, and domestic hygiene (including pests, sanitation and drainage). Timescales unchanged. Phase 2 also changed the meaning of a significant hazard: one a reasonable landlord would make safe within 15 working days."
+    review: null
+
+  - id: awaab.renewed.investigate
+    version: 1
+    label: "Awaab’s Law: renewed investigation with an inspection"
+    short_label: Renewed investigation
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: all
+    starts:
+      code: physical_inspection_requested
+      text: When the tenant asks for a physical inspection after an investigation finished without one
+      event: the tenant asked for a physical inspection
+    duration: { value: 10, unit: working_days }
+    starts_next_day: true
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: [awaab.significant.summary, awaab.significant.safety_work, awaab.emergency.safety_work, awaab.supplementary.begin, awaab.supplementary.start]
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: "Regulation 7 (renewed investigation including physical inspection)"
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: null
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.2", "11.5.4", "12.9.1"]
+    change_note: null
+    review: null
+
+  - id: awaab.significant.summary
+    version: 1
+    label: "Awaab’s Law: written summary to tenant"
+    short_label: Written summary
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: all
+    starts:
+      code: investigation_concluded
+      text: When the investigation is completed
+      event: the investigation was completed
+    duration: { value: 3, unit: working_days }
+    starts_next_day: true
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: true
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: Regulation 9 (written summary following investigation)
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 7 (issuing a written summary)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.4", "11.5.5"]
+    change_note: null
+    review: null
+
+  - id: awaab.significant.safety_work
+    version: 1
+    label: "Awaab’s Law: relevant safety work"
+    short_label: Safety work
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: all
+    starts:
+      code: investigation_concluded
+      text: When the investigation is completed
+      event: the investigation was completed
+    duration: { value: 5, unit: working_days }
+    starts_next_day: true
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: "Regulation 11 (requirement to make safe: significant hazards)"
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 8 (making the property safe)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.3", "11.5.4", "12.9.2"]
+    change_note: null
+    review: null
+
+  - id: awaab.supplementary.begin
+    version: 1
+    label: "Awaab’s Law: begin supplementary work, or take steps to"
+    short_label: Begin supplementary work
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: all
+    starts:
+      code: investigation_concluded
+      text: When the investigation that identifies supplementary work is completed, or the further investigation if one is needed first
+      event: the investigation was completed
+    duration: { value: 5, unit: working_days }
+    starts_next_day: true
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time. If the work can’t reasonably begin in this period, the landlord must instead take steps in it to get the work started as soon as it reasonably can, and within 12 weeks.
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: "Regulation 13(2) and (6) (supplementary preventative work)"
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 8 (supplementary preventative works)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.3", "11.5.4", "12.9.2"]
+    change_note: null
+    review: null
+
+  - id: awaab.supplementary.start
+    version: 1
+    label: "Awaab’s Law: physically start supplementary work"
+    short_label: Start supplementary work
+    family: awaab
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers, local_authorities]
+      hazards: all
+    starts:
+      code: investigation_concluded
+      text: When the investigation is completed
+      event: the investigation was completed
+    duration: { value: 12, unit: weeks }
+    starts_next_day: true
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: false
+      condition: Awaab’s Law doesn’t allow more time.
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: false
+    sources:
+      - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+        url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+        section: Regulation 13 (supplementary preventative work)
+        ohom_register_id: awaabs-law
+      - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+        url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords
+        section: Section 8 (supplementary preventative works)
+        ohom_register_id: awaabs-law
+    ohom_activities: ["11.5.3", "11.5.4", "12.9.2"]
+    change_note: null
+    review: null

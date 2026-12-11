@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clocks.openhousing.org.uk/schema/rule-pack.schema.json",
+  "title": "Housing clocks rule pack",
+  "description": "One family of legal deadlines for social landlords, with every version of every rule.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["family", "title", "jurisdiction", "rules"],
+  "properties": {
+    "family": { "$ref": "#/$defs/family" },
+    "title": { "type": "string", "minLength": 3 },
+    "jurisdiction": { "$ref": "#/$defs/jurisdiction" },
+    "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ruleVersion" } }
+  },
+  "$defs": {
+    "family": { "enum": ["awaab", "complaint", "stairs"] },
+    "jurisdiction": { "enum": ["england"] },
+    "date": {
+      "description": "A London calendar date, YYYY-MM-DD.",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "ruleId": { "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+    "duration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "integer", "minimum": 1 },
+        "unit": { "enum": ["hours", "working_days", "calendar_days", "weeks"] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "section", "ohom_register_id"],
+      "properties": {
+        "title": { "type": "string", "minLength": 10 },
+        "url": {
+          "description": "legislation.gov.uk, GOV.UK or the Housing Ombudsman.",
+          "type": "string",
+          "pattern": "^https://(www\\.legislation\\.gov\\.uk|www\\.gov\\.uk|www\\.housing-ombudsman\\.org\\.uk)/"
+        },
+        "section": { "type": ["string", "null"] },
+        "ohom_register_id": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+      }
+    },
+    "ruleVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "version", "label", "short_label", "family", "jurisdiction", "applies_to", "starts", "duration",
+        "starts_next_day", "effective_from", "effective_to", "supersedes", "transition", "extension", "follow_on",
+        "warn_at", "met_by_message", "sources", "ohom_activities", "change_note", "review"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/ruleId" },
+        "version": { "type": "integer", "minimum": 1 },
+        "label": { "type": "string", "minLength": 5 },
+        "short_label": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "family": { "$ref": "#/$defs/family" },
+        "jurisdiction": { "$ref": "#/$defs/jurisdiction" },
+        "applies_to": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["landlords"],
+          "properties": {
+            "landlords": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["private_registered_providers", "local_authorities"] }
+            },
+            "hazards": {
+              "description": "Awaab's Law only: hazard category ids from hazard-categories.yaml, or all.",
+              "oneOf": [
+                { "const": "all" },
+                { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z_]+$" } }
+              ]
+            }
+          }
+        },
+        "starts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "text", "event"],
+          "properties": {
+            "code": {
+              "enum": [
+                "aware_of_hazard", "investigation_concluded", "physical_inspection_requested", "complaint_received", "complaint_acknowledged",
+                "escalation_received", "escalation_acknowledged", "information_request_received", "review_request_received", "publication_complaint_received"
+              ]
+            },
+            "text": { "description": "What starts the clock, as a heading: \"When ...\".", "type": "string", "pattern": "^When " },
+            "event": { "description": "The same, as a past event: \"the complaint was received\".", "type": "string", "pattern": "^[a-z]" }
+          }
+        },
+        "duration": { "$ref": "#/$defs/duration" },
+        "starts_next_day": { "type": "boolean" },
+        "effective_from": { "$ref": "#/$defs/date" },
+        "effective_to": { "description": "First date it no longer applies to, or null while in force.", "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "supersedes": { "type": ["integer", "null"], "minimum": 1 },
+        "transition": { "const": "new_triggers" },
+        "extension": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed", "condition"],
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "condition": { "type": "string", "minLength": 10 },
+            "usual_limit": {
+              "description": "The most extra time normally allowed, counted from the original due date; null where the source sets none.",
+              "oneOf": [{ "$ref": "#/$defs/duration" }, { "type": "null" }]
+            }
+          }
+        },
+        "follow_on": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/ruleId" } },
+        "warn_at": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+        },
+        "met_by_message": { "type": "boolean" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+        "ohom_activities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^\\d{2}\\.\\d+\\.\\d+$" }
+        },
+        "change_note": { "type": ["string", "null"] },
+        "review": {
+          "description": "Empty (null) until someone qualified has checked this version against its sources.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["by", "on"],
+              "properties": { "by": { "type": "string", "minLength": 2 }, "on": { "$ref": "#/$defs/date" } }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

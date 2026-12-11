@@ -1,0 +1,110 @@
+# Situations: the calculator's choices, worded the way a person would say them.
+# Each one points to the rule that sets its deadline.
+#
+# The ids are stable: they appear in share links and will be used by a hosted
+# API if one is built. Never rename or remove one; add a new one instead.
+#
+# - rule: the rule whose deadline the situation gives
+# - also: other deadlines that start at the same moment
+# - hazard: a fixed hazard category, where the situation names one
+# - asks: what else the calculator asks: the type of hazard, or the type of landlord
+# - when: the question for the start date and time
+# - note: anything people should know, in plain words
+#
+# Format: schema/situations.schema.json.
+
+situations:
+  # Awaab's Law
+  - id: damp-and-mould
+    label: A tenant reported damp and mould
+    rule: awaab.significant.investigate
+    hazard: damp_mould
+    when: When did the landlord find out about it?
+    note: If the damp and mould is an immediate danger to the tenant’s health or safety, choose “A tenant reported a hazard that’s an immediate danger” instead. A hazard the landlord knew about before Awaab’s Law began is covered once it’s reported again.
+
+  - id: immediate-danger
+    label: A tenant reported a hazard that’s an immediate danger
+    rule: awaab.emergency
+    asks: [hazard]
+    when: When did the landlord find out about it?
+    note: The landlord must investigate and make the home safe within the time limit. Every type of hazard is covered.
+
+  - id: significant-hazard
+    label: A tenant reported another hazard that could seriously harm their health or safety
+    rule: awaab.significant.investigate
+    asks: [hazard]
+    when: When did the landlord find out about it?
+    note: A hazard the landlord knew about before it was covered by Awaab’s Law is covered once it’s reported again.
+
+  - id: inspection-requested
+    label: A tenant asked for a physical inspection before the investigation finished
+    rule: awaab.significant.inspection_requested
+    asks: [hazard]
+    when: When did the tenant ask for the inspection?
+    note: This deadline replaces the usual investigation deadline.
+
+  - id: inspection-after-investigation
+    label: A tenant asked for a physical inspection after an investigation without one
+    rule: awaab.renewed.investigate
+    when: When did the tenant ask for the inspection?
+
+  - id: investigation-summary
+    label: An investigation finished and the tenant needs a written summary
+    rule: awaab.significant.summary
+    when: When did the investigation finish?
+
+  - id: emergency-safety-work
+    label: An investigation found an emergency hazard that needs safety work
+    rule: awaab.emergency.safety_work
+    when: When did the investigation finish?
+
+  - id: significant-safety-work
+    label: An investigation found a significant hazard that needs safety work
+    rule: awaab.significant.safety_work
+    when: When did the investigation finish?
+
+  - id: supplementary-work
+    label: An investigation found other work is needed to stop the hazard coming back (supplementary work)
+    rule: awaab.supplementary.begin
+    also: [awaab.supplementary.start]
+    when: When did the investigation finish?
+
+  # Complaint Handling Code
+  - id: stage-1-complaint
+    label: We received a stage 1 complaint
+    rule: complaint.stage1.ack
+    when: When did the landlord receive the complaint?
+
+  - id: stage-1-acknowledged
+    label: We acknowledged a stage 1 complaint
+    rule: complaint.stage1.respond
+    when: When did the landlord acknowledge the complaint?
+
+  - id: stage-2-complaint
+    label: A resident asked to escalate their complaint to stage 2
+    rule: complaint.stage2.ack
+    when: When did the landlord receive the request?
+
+  - id: stage-2-acknowledged
+    label: We acknowledged a request to escalate a complaint to stage 2
+    rule: complaint.stage2.respond
+    when: When did the landlord acknowledge the request?
+
+  # STAIRs
+  - id: stairs-information-request
+    label: A tenant asked for information (STAIRs)
+    rule: stairs.request.respond
+    asks: [landlord]
+    when: When did the landlord receive the request?
+
+  - id: stairs-review-request
+    label: A tenant asked for a review of the answer to their information request (STAIRs)
+    rule: stairs.review.respond
+    asks: [landlord]
+    when: When did the landlord receive the request for a review?
+
+  - id: stairs-publication-complaint
+    label: A tenant complained that information hasn’t been published as it should be (STAIRs)
+    rule: stairs.publication_scheme.review
+    asks: [landlord]
+    when: When did the landlord receive the complaint?

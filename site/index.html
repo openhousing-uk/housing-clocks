@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!--head-->
+<title>When is it due? {{name}}</title>
+<meta name="description" content="Work out the legal deadline for a social landlord in England under Awaab’s Law, the Housing Ombudsman’s Complaint Handling Code or STAIRs, with the law behind it.">
+<link rel="canonical" href="{{url}}/">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<!--header:index-->
+<main id="main">
+<div class="page calc"><div class="in">
+ <p class="eyebrow">{{name}}</p>
+ <h1>When is it due?</h1>
+ <p class="lead">Work out a social landlord’s legal deadline in England under Awaab’s Law, the Complaint Handling Code or STAIRs. You’ll see how it was worked out and the law behind it. Nothing you enter leaves your device.</p>
+
+ <noscript><p class="panel">The calculator needs JavaScript. You can still <a href="api.html">read the rules and their sources</a>.</p></noscript>
+
+ <form id="calc" class="calc-form" novalidate>
+  <div class="field">
+   <label for="situation">What happened?</label>
+   <select id="situation" name="situation" required aria-describedby="situation-error">
+    <option value="">Choose what happened</option>
+   </select>
+   <p class="error" id="situation-error" hidden></p>
+  </div>
+
+  <div class="field" id="hazard-field" hidden>
+   <label for="hazard">What type of hazard is it?</label>
+   <select id="hazard" name="hazard" aria-describedby="hazard-error">
+    <option value="">Choose the type of hazard</option>
+   </select>
+   <p class="error" id="hazard-error" hidden></p>
+  </div>
+
+  <fieldset class="field" id="landlord-field" hidden aria-describedby="landlord-hint landlord-error">
+   <legend>What type of landlord is it?</legend>
+   <p class="hint" id="landlord-hint">STAIRs applies to housing associations only.</p>
+   <div class="radios" id="landlord-options"></div>
+   <p class="error" id="landlord-error" hidden></p>
+  </fieldset>
+
+  <fieldset class="field" aria-describedby="when-hint when-error">
+   <legend id="when-legend">When did it start?</legend>
+   <p class="hint" id="when-hint">London time. It starts as now: change it if it started earlier.</p>
+   <div class="when">
+    <div><label for="date">Date</label><input type="date" id="date" name="date" required></div>
+    <div><label for="time">Time</label><input type="time" id="time" name="time" required></div>
+    <button type="button" class="btn ghost small" id="now">Use the time now</button>
+   </div>
+   <p class="error" id="when-error" hidden></p>
+  </fieldset>
+
+  <button type="submit" class="btn primary">Show the deadline</button>
+ </form>
+
+ <div class="vh" id="announce" aria-live="polite" aria-atomic="true"></div>
+
+ <section id="result" class="result" aria-labelledby="result-h" hidden></section>
+
+ <p class="aside">Building a system that works out these deadlines? <a href="api.html">Use the rules in your own system</a>: every rule, with its sources and hand-worked test cases, as files any system can read.</p>
+</div></div>
+</main>
+<!--footer-->
+</body>
+</html>

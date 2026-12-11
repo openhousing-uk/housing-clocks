@@ -1,0 +1,39 @@
+name: I'd use a hosted API
+description: Tell us you'd call a hosted version of the calculator from your own tool. We'll build it when a few organisations say they would.
+title: "[Hosted API] "
+labels: ["hosted api"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A hosted API would be a web address that returns the same answer as the calculator, for example
+        `GET /v1/due?situation=damp-and-mould&reported=2026-12-24T16:55:00Z`. It would have no accounts, keep no records
+        and come with no uptime promise. Please don't include any personal or case details here.
+  - type: input
+    id: tool
+    attributes:
+      label: Which tool would you call it from?
+      placeholder: "e.g. Power Automate, Dynamics 365, Salesforce, our own housing management system"
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you use it for?
+      description: Which deadlines, and what your tool would do with the answer.
+    validations:
+      required: true
+  - type: dropdown
+    id: files
+    attributes:
+      label: Could you use the /v1/ files instead?
+      description: The rules and test cases are already published as files any system can download.
+      options:
+        - "No: our tool can call a web address but can't run code"
+        - "Possibly, but an API would be much easier"
+        - Not sure
+  - type: input
+    id: organisation
+    attributes:
+      label: Your kind of organisation (optional)
+      placeholder: "e.g. housing association, about 10,000 homes; or a software supplier"

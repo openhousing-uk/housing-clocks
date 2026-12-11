@@ -1,0 +1,27 @@
+{
+  "name": "@openhousing/legal-rules",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Legal deadlines for social landlords in England, as versioned data with their sources.",
+  "license": "Apache-2.0 AND CC-BY-4.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/src/index.d.ts",
+        "default": "./dist/src/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
+  }
+}

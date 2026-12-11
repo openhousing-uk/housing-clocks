@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clocks.openhousing.org.uk/schema/situations.schema.json",
+  "title": "Housing clocks situations",
+  "description": "The calculator's choices, each pointing to the rule that sets its deadline. Ids are stable: never renamed or removed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["situations"],
+  "properties": {
+    "situations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/situation" }
+    }
+  },
+  "$defs": {
+    "situation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "rule", "when"],
+      "properties": {
+        "id": { "description": "Stable, readable id used in share links, such as damp-and-mould.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "label": { "description": "The situation as a person would say it.", "type": "string", "minLength": 10 },
+        "rule": { "description": "The id of the rule that sets the deadline.", "type": "string", "pattern": "^[a-z0-9_.]+$" },
+        "also": { "description": "Other rules whose deadlines start at the same moment.", "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_.]+$" } },
+        "hazard": { "description": "A fixed hazard category id, where the situation names one.", "type": "string", "pattern": "^[a-z_]+$" },
+        "asks": { "description": "What else is needed: the type of hazard, or the type of landlord.", "type": "array", "uniqueItems": true, "items": { "enum": ["hazard", "landlord"] } },
+        "when": { "description": "The question for the start date and time.", "type": "string", "minLength": 10 },
+        "note": { "description": "Anything people should know, in plain words.", "type": "string", "minLength": 10 }
+      }
+    }
+  }
+}

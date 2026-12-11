@@ -1,0 +1,26 @@
+name: Check rules against the operating model
+
+# Weekly and on demand, not on pull requests, so an operating model release
+# can't break someone else's change. It reports; it changes no rule.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm rules:check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

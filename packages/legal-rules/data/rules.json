@@ -1,0 +1,1311 @@
+{
+  "about": "Compiled from rules/*.yaml by `pnpm rules:build`. Don't edit by hand. Format: schema/rule-pack.schema.json.",
+  "families": [
+    {
+      "family": "awaab",
+      "title": "Awaab’s Law",
+      "jurisdiction": "england"
+    },
+    {
+      "family": "complaint",
+      "title": "Housing Ombudsman Complaint Handling Code",
+      "jurisdiction": "england"
+    },
+    {
+      "family": "stairs",
+      "title": "Social Tenant Access to Information Requirements (STAIRs)",
+      "jurisdiction": "england"
+    }
+  ],
+  "hazard_categories": [
+    {
+      "id": "damp_mould",
+      "label": "Damp and mould"
+    },
+    {
+      "id": "excess_cold",
+      "label": "Excess cold"
+    },
+    {
+      "id": "excess_heat",
+      "label": "Excess heat"
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical hazards"
+    },
+    {
+      "id": "fire_explosion",
+      "label": "Fire and explosions",
+      "note": "Awaab’s Law doesn’t cover a fire hazard caused by a fault in the parts of a block of flats covered by the Fire Safety Order, such as the structure, external walls, common parts and flat entrance doors."
+    },
+    {
+      "id": "hot_surfaces",
+      "label": "Flames and hot surfaces"
+    },
+    {
+      "id": "falls",
+      "label": "Falls and trips"
+    },
+    {
+      "id": "structural_collapse",
+      "label": "Structural collapse and falling elements"
+    },
+    {
+      "id": "domestic_hygiene_pests",
+      "label": "Domestic hygiene, pests, refuse, sanitation and drainage"
+    },
+    {
+      "id": "carbon_monoxide_fuel",
+      "label": "Carbon monoxide and fuel gas"
+    },
+    {
+      "id": "water_supply",
+      "label": "Water supply"
+    },
+    {
+      "id": "entry_by_intruders",
+      "label": "Entry by intruders"
+    },
+    {
+      "id": "pollutants",
+      "label": "Asbestos, lead and other pollutants"
+    },
+    {
+      "id": "other",
+      "label": "Other hazard"
+    }
+  ],
+  "rules": [
+    {
+      "id": "awaab.emergency",
+      "version": 1,
+      "label": "Awaab’s Law: investigate and make safe",
+      "short_label": "Make safe",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": "all"
+      },
+      "starts": {
+        "code": "aware_of_hazard",
+        "text": "When the landlord becomes aware of a potential emergency hazard",
+        "event": "the landlord became aware of the hazard"
+      },
+      "duration": {
+        "value": 24,
+        "unit": "hours"
+      },
+      "starts_next_day": false,
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [
+        "awaab.significant.summary",
+        "awaab.significant.safety_work",
+        "awaab.supplementary.begin",
+        "awaab.supplementary.start"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 5 (the 24-hour emergency action period)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": null,
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "01.6.1",
+        "11.4.1",
+        "11.4.2",
+        "11.5.4"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "awaab.emergency.safety_work",
+      "version": 1,
+      "label": "Awaab’s Law: make safe an emergency hazard found by an investigation",
+      "short_label": "Make emergency safe",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": "all"
+      },
+      "starts": {
+        "code": "investigation_concluded",
+        "text": "When an investigation finds an emergency hazard and the safety work it needs",
+        "event": "the investigation that found the emergency hazard was completed"
+      },
+      "duration": {
+        "value": 24,
+        "unit": "hours"
+      },
+      "starts_next_day": false,
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 5, condition 2 (the 24-hour emergency action period)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": null,
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.4.1",
+        "11.4.2",
+        "11.5.4"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "awaab.significant.investigate",
+      "version": 1,
+      "label": "Awaab’s Law: investigate significant hazard",
+      "short_label": "Investigate hazard",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": [
+          "damp_mould"
+        ]
+      },
+      "starts": {
+        "code": "aware_of_hazard",
+        "text": "When the landlord becomes aware of a potential significant hazard",
+        "event": "the landlord became aware of the hazard"
+      },
+      "duration": {
+        "value": 10,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2025-10-27",
+      "effective_to": "2026-11-30",
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [
+        "awaab.significant.summary",
+        "awaab.significant.safety_work",
+        "awaab.emergency.safety_work",
+        "awaab.supplementary.begin",
+        "awaab.supplementary.start"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 6 (the standard investigation period)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 5.1.1 (standard investigations)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.1",
+        "11.5.2",
+        "11.5.4"
+      ],
+      "change_note": "Phase 1: significant hazards from damp and mould only.",
+      "review": null
+    },
+    {
+      "id": "awaab.significant.investigate",
+      "version": 2,
+      "label": "Awaab’s Law: investigate significant hazard",
+      "short_label": "Investigate hazard",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": [
+          "damp_mould",
+          "excess_cold",
+          "excess_heat",
+          "electrical",
+          "fire_explosion",
+          "falls",
+          "structural_collapse",
+          "domestic_hygiene_pests"
+        ]
+      },
+      "starts": {
+        "code": "aware_of_hazard",
+        "text": "When the landlord becomes aware of a potential significant hazard",
+        "event": "the landlord became aware of the hazard"
+      },
+      "duration": {
+        "value": 10,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2026-11-30",
+      "effective_to": null,
+      "supersedes": 1,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [
+        "awaab.significant.summary",
+        "awaab.significant.safety_work",
+        "awaab.emergency.safety_work",
+        "awaab.supplementary.begin",
+        "awaab.supplementary.start"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 6 (the standard investigation period)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) (Amendment) Regulations 2026",
+          "url": "https://www.legislation.gov.uk/uksi/2026/1195/contents/made",
+          "section": "Regulation 3 (adds the Phase 2 hazards)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 5.1.1 (standard investigations)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.1",
+        "11.5.2",
+        "11.5.4",
+        "12.9.1"
+      ],
+      "change_note": "Phase 2 adds electrical, falls, fire and explosion, excess cold, excess heat, structural collapse, and domestic hygiene (including pests, sanitation and drainage). Timescales unchanged. Phase 2 also changed the meaning of a significant hazard: one a reasonable landlord would make safe within 15 working days.",
+      "review": null
+    },
+    {
+      "id": "awaab.significant.inspection_requested",
+      "version": 1,
+      "label": "Awaab’s Law: investigate when the tenant asks for an inspection",
+      "short_label": "Investigate with inspection",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": [
+          "damp_mould"
+        ]
+      },
+      "starts": {
+        "code": "physical_inspection_requested",
+        "text": "When the tenant asks for a physical inspection before the investigation is finished",
+        "event": "the tenant asked for a physical inspection"
+      },
+      "duration": {
+        "value": 10,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2025-10-27",
+      "effective_to": "2026-11-30",
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [
+        "awaab.significant.summary",
+        "awaab.significant.safety_work",
+        "awaab.emergency.safety_work",
+        "awaab.supplementary.begin",
+        "awaab.supplementary.start"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 6 (the extended investigation period)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 5.1.1 (standard investigations)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.4"
+      ],
+      "change_note": "Phase 1: significant hazards from damp and mould only.",
+      "review": null
+    },
+    {
+      "id": "awaab.significant.inspection_requested",
+      "version": 2,
+      "label": "Awaab’s Law: investigate when the tenant asks for an inspection",
+      "short_label": "Investigate with inspection",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": [
+          "damp_mould",
+          "excess_cold",
+          "excess_heat",
+          "electrical",
+          "fire_explosion",
+          "falls",
+          "structural_collapse",
+          "domestic_hygiene_pests"
+        ]
+      },
+      "starts": {
+        "code": "physical_inspection_requested",
+        "text": "When the tenant asks for a physical inspection before the investigation is finished",
+        "event": "the tenant asked for a physical inspection"
+      },
+      "duration": {
+        "value": 10,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2026-11-30",
+      "effective_to": null,
+      "supersedes": 1,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [
+        "awaab.significant.summary",
+        "awaab.significant.safety_work",
+        "awaab.emergency.safety_work",
+        "awaab.supplementary.begin",
+        "awaab.supplementary.start"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 6 (the extended investigation period)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) (Amendment) Regulations 2026",
+          "url": "https://www.legislation.gov.uk/uksi/2026/1195/contents/made",
+          "section": "Regulation 3 (adds the Phase 2 hazards)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 5.1.1 (standard investigations)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.4",
+        "12.9.1"
+      ],
+      "change_note": "Phase 2 adds electrical, falls, fire and explosion, excess cold, excess heat, structural collapse, and domestic hygiene (including pests, sanitation and drainage). Timescales unchanged. Phase 2 also changed the meaning of a significant hazard: one a reasonable landlord would make safe within 15 working days.",
+      "review": null
+    },
+    {
+      "id": "awaab.renewed.investigate",
+      "version": 1,
+      "label": "Awaab’s Law: renewed investigation with an inspection",
+      "short_label": "Renewed investigation",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": "all"
+      },
+      "starts": {
+        "code": "physical_inspection_requested",
+        "text": "When the tenant asks for a physical inspection after an investigation finished without one",
+        "event": "the tenant asked for a physical inspection"
+      },
+      "duration": {
+        "value": 10,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [
+        "awaab.significant.summary",
+        "awaab.significant.safety_work",
+        "awaab.emergency.safety_work",
+        "awaab.supplementary.begin",
+        "awaab.supplementary.start"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 7 (renewed investigation including physical inspection)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": null,
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.4",
+        "12.9.1"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "awaab.significant.summary",
+      "version": 1,
+      "label": "Awaab’s Law: written summary to tenant",
+      "short_label": "Written summary",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": "all"
+      },
+      "starts": {
+        "code": "investigation_concluded",
+        "text": "When the investigation is completed",
+        "event": "the investigation was completed"
+      },
+      "duration": {
+        "value": 3,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 9 (written summary following investigation)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 7 (issuing a written summary)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.4",
+        "11.5.5"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "awaab.significant.safety_work",
+      "version": 1,
+      "label": "Awaab’s Law: relevant safety work",
+      "short_label": "Safety work",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": "all"
+      },
+      "starts": {
+        "code": "investigation_concluded",
+        "text": "When the investigation is completed",
+        "event": "the investigation was completed"
+      },
+      "duration": {
+        "value": 5,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 11 (requirement to make safe: significant hazards)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 8 (making the property safe)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.4",
+        "12.9.2"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "awaab.supplementary.begin",
+      "version": 1,
+      "label": "Awaab’s Law: begin supplementary work, or take steps to",
+      "short_label": "Begin supplementary work",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": "all"
+      },
+      "starts": {
+        "code": "investigation_concluded",
+        "text": "When the investigation that identifies supplementary work is completed, or the further investigation if one is needed first",
+        "event": "the investigation was completed"
+      },
+      "duration": {
+        "value": 5,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time. If the work can’t reasonably begin in this period, the landlord must instead take steps in it to get the work started as soon as it reasonably can, and within 12 weeks."
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 13(2) and (6) (supplementary preventative work)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 8 (supplementary preventative works)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.4",
+        "12.9.2"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "awaab.supplementary.start",
+      "version": 1,
+      "label": "Awaab’s Law: physically start supplementary work",
+      "short_label": "Start supplementary work",
+      "family": "awaab",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ],
+        "hazards": "all"
+      },
+      "starts": {
+        "code": "investigation_concluded",
+        "text": "When the investigation is completed",
+        "event": "the investigation was completed"
+      },
+      "duration": {
+        "value": 12,
+        "unit": "weeks"
+      },
+      "starts_next_day": true,
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "Awaab’s Law doesn’t allow more time."
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 13 (supplementary preventative work)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords",
+          "section": "Section 8 (supplementary preventative works)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.4",
+        "12.9.2"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "complaint.stage1.ack",
+      "version": 1,
+      "label": "Acknowledge stage 1 complaint",
+      "short_label": "Acknowledge complaint",
+      "family": "complaint",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ]
+      },
+      "starts": {
+        "code": "complaint_received",
+        "text": "When the landlord receives the complaint",
+        "event": "the complaint was received"
+      },
+      "duration": {
+        "value": 5,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "The Code doesn’t allow more time to acknowledge a complaint."
+      },
+      "follow_on": [
+        "complaint.stage1.respond"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 6.2",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "ohom_activities": [
+        "14.1.1",
+        "14.1.2"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "complaint.stage1.respond",
+      "version": 1,
+      "label": "Respond to stage 1 complaint",
+      "short_label": "Stage 1 response",
+      "family": "complaint",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ]
+      },
+      "starts": {
+        "code": "complaint_acknowledged",
+        "text": "When the landlord acknowledges the complaint",
+        "event": "the complaint was acknowledged"
+      },
+      "duration": {
+        "value": 10,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": true,
+        "condition": "The landlord must tell the resident the new date and clearly explain why. The extension should be no more than 10 working days unless there is good reason. The landlord must also give the Housing Ombudsman’s contact details.",
+        "usual_limit": {
+          "value": 10,
+          "unit": "working_days"
+        }
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraphs 6.3 to 6.5",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "ohom_activities": [
+        "14.1.3",
+        "14.1.4",
+        "14.1.5"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "complaint.stage2.ack",
+      "version": 1,
+      "label": "Acknowledge stage 2 escalation",
+      "short_label": "Acknowledge stage 2",
+      "family": "complaint",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ]
+      },
+      "starts": {
+        "code": "escalation_received",
+        "text": "When the landlord receives the request to escalate to stage 2",
+        "event": "the request to escalate was received"
+      },
+      "duration": {
+        "value": 5,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": false,
+        "condition": "The Code doesn’t allow more time to acknowledge a complaint."
+      },
+      "follow_on": [
+        "complaint.stage2.respond"
+      ],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 6.11",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "ohom_activities": [
+        "14.2.1"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "complaint.stage2.respond",
+      "version": 1,
+      "label": "Respond at stage 2",
+      "short_label": "Stage 2 response",
+      "family": "complaint",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers",
+          "local_authorities"
+        ]
+      },
+      "starts": {
+        "code": "escalation_acknowledged",
+        "text": "When the landlord acknowledges the request to escalate",
+        "event": "the escalation was acknowledged"
+      },
+      "duration": {
+        "value": 20,
+        "unit": "working_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": true,
+        "condition": "The landlord must tell the resident the new date and clearly explain why. The extension should be no more than 20 working days unless there is good reason. The landlord must also give the Housing Ombudsman’s contact details.",
+        "usual_limit": {
+          "value": 20,
+          "unit": "working_days"
+        }
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraphs 6.14 to 6.16",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "ohom_activities": [
+        "14.2.2",
+        "14.2.3"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "stairs.request.respond",
+      "version": 1,
+      "label": "Respond to a tenant’s information request (STAIRs)",
+      "short_label": "Information request",
+      "family": "stairs",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers"
+        ]
+      },
+      "starts": {
+        "code": "information_request_received",
+        "text": "When the landlord receives the information request",
+        "event": "the information request was received"
+      },
+      "duration": {
+        "value": 30,
+        "unit": "calendar_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": true,
+        "condition": "More time is allowed only in exceptional circumstances, such as deciding whether it’s reasonable to withhold information, or getting it from another body that manages homes for the landlord. The landlord must tell the tenant why, and when to expect a response, and respond within a reasonable time.",
+        "usual_limit": null
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraphs 18 to 21",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "ohom_activities": [
+        "14.9.2",
+        "14.9.3",
+        "14.9.4",
+        "14.9.5"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "stairs.review.respond",
+      "version": 1,
+      "label": "Respond to a tenant’s review request (STAIRs)",
+      "short_label": "Information review",
+      "family": "stairs",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers"
+        ]
+      },
+      "starts": {
+        "code": "review_request_received",
+        "text": "When the landlord receives the request for a review",
+        "event": "the review request was received"
+      },
+      "duration": {
+        "value": 30,
+        "unit": "calendar_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": true,
+        "condition": "The review should normally be done within 30 calendar days, but more time may be needed in some circumstances.",
+        "usual_limit": null
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraphs 26 to 28",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "ohom_activities": [
+        "14.9.6"
+      ],
+      "change_note": null,
+      "review": null
+    },
+    {
+      "id": "stairs.publication_scheme.review",
+      "version": 1,
+      "label": "Review a tenant’s complaint about the publication scheme (STAIRs)",
+      "short_label": "Publication scheme review",
+      "family": "stairs",
+      "jurisdiction": "england",
+      "applies_to": {
+        "landlords": [
+          "private_registered_providers"
+        ]
+      },
+      "starts": {
+        "code": "publication_complaint_received",
+        "text": "When the landlord receives a complaint that it hasn’t published information it should have",
+        "event": "the complaint about the publication scheme was received"
+      },
+      "duration": {
+        "value": 30,
+        "unit": "calendar_days"
+      },
+      "starts_next_day": true,
+      "effective_from": "2026-10-01",
+      "effective_to": null,
+      "supersedes": null,
+      "transition": "new_triggers",
+      "extension": {
+        "allowed": true,
+        "condition": "The review should normally be done within 30 calendar days, but more time may be taken in some circumstances. The response must tell the tenant they can go to the Housing Ombudsman.",
+        "usual_limit": null
+      },
+      "follow_on": [],
+      "warn_at": [
+        0.5,
+        0.8
+      ],
+      "met_by_message": true,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 1, paragraphs 5 to 8",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "ohom_activities": [
+        "14.9.1",
+        "14.9.6"
+      ],
+      "change_note": null,
+      "review": null
+    }
+  ],
+  "situations": [
+    {
+      "id": "damp-and-mould",
+      "label": "A tenant reported damp and mould",
+      "rule": "awaab.significant.investigate",
+      "hazard": "damp_mould",
+      "when": "When did the landlord find out about it?",
+      "note": "If the damp and mould is an immediate danger to the tenant’s health or safety, choose “A tenant reported a hazard that’s an immediate danger” instead. A hazard the landlord knew about before Awaab’s Law began is covered once it’s reported again."
+    },
+    {
+      "id": "immediate-danger",
+      "label": "A tenant reported a hazard that’s an immediate danger",
+      "rule": "awaab.emergency",
+      "asks": [
+        "hazard"
+      ],
+      "when": "When did the landlord find out about it?",
+      "note": "The landlord must investigate and make the home safe within the time limit. Every type of hazard is covered."
+    },
+    {
+      "id": "significant-hazard",
+      "label": "A tenant reported another hazard that could seriously harm their health or safety",
+      "rule": "awaab.significant.investigate",
+      "asks": [
+        "hazard"
+      ],
+      "when": "When did the landlord find out about it?",
+      "note": "A hazard the landlord knew about before it was covered by Awaab’s Law is covered once it’s reported again."
+    },
+    {
+      "id": "inspection-requested",
+      "label": "A tenant asked for a physical inspection before the investigation finished",
+      "rule": "awaab.significant.inspection_requested",
+      "asks": [
+        "hazard"
+      ],
+      "when": "When did the tenant ask for the inspection?",
+      "note": "This deadline replaces the usual investigation deadline."
+    },
+    {
+      "id": "inspection-after-investigation",
+      "label": "A tenant asked for a physical inspection after an investigation without one",
+      "rule": "awaab.renewed.investigate",
+      "when": "When did the tenant ask for the inspection?"
+    },
+    {
+      "id": "investigation-summary",
+      "label": "An investigation finished and the tenant needs a written summary",
+      "rule": "awaab.significant.summary",
+      "when": "When did the investigation finish?"
+    },
+    {
+      "id": "emergency-safety-work",
+      "label": "An investigation found an emergency hazard that needs safety work",
+      "rule": "awaab.emergency.safety_work",
+      "when": "When did the investigation finish?"
+    },
+    {
+      "id": "significant-safety-work",
+      "label": "An investigation found a significant hazard that needs safety work",
+      "rule": "awaab.significant.safety_work",
+      "when": "When did the investigation finish?"
+    },
+    {
+      "id": "supplementary-work",
+      "label": "An investigation found other work is needed to stop the hazard coming back (supplementary work)",
+      "rule": "awaab.supplementary.begin",
+      "also": [
+        "awaab.supplementary.start"
+      ],
+      "when": "When did the investigation finish?"
+    },
+    {
+      "id": "stage-1-complaint",
+      "label": "We received a stage 1 complaint",
+      "rule": "complaint.stage1.ack",
+      "when": "When did the landlord receive the complaint?"
+    },
+    {
+      "id": "stage-1-acknowledged",
+      "label": "We acknowledged a stage 1 complaint",
+      "rule": "complaint.stage1.respond",
+      "when": "When did the landlord acknowledge the complaint?"
+    },
+    {
+      "id": "stage-2-complaint",
+      "label": "A resident asked to escalate their complaint to stage 2",
+      "rule": "complaint.stage2.ack",
+      "when": "When did the landlord receive the request?"
+    },
+    {
+      "id": "stage-2-acknowledged",
+      "label": "We acknowledged a request to escalate a complaint to stage 2",
+      "rule": "complaint.stage2.respond",
+      "when": "When did the landlord acknowledge the request?"
+    },
+    {
+      "id": "stairs-information-request",
+      "label": "A tenant asked for information (STAIRs)",
+      "rule": "stairs.request.respond",
+      "asks": [
+        "landlord"
+      ],
+      "when": "When did the landlord receive the request?"
+    },
+    {
+      "id": "stairs-review-request",
+      "label": "A tenant asked for a review of the answer to their information request (STAIRs)",
+      "rule": "stairs.review.respond",
+      "asks": [
+        "landlord"
+      ],
+      "when": "When did the landlord receive the request for a review?"
+    },
+    {
+      "id": "stairs-publication-complaint",
+      "label": "A tenant complained that information hasn’t been published as it should be (STAIRs)",
+      "rule": "stairs.publication_scheme.review",
+      "asks": [
+        "landlord"
+      ],
+      "when": "When did the landlord receive the complaint?"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+# Golden test cases for the Housing Ombudsman's Complaint Handling Code. Every
+# situation is made up.
+#
+# Each expect_due was worked out by hand, not by running the engine. The `why`
+# shows the working. Responses are counted from the day after the complaint
+# (or escalation) was acknowledged, as the Code says.
+#
+# Times: "Z" means UTC. A deadline at the end of a London day is
+# 23:59:59.999Z in winter (GMT) and 22:59:59.999Z in summer (BST).
+#
+# Format: schema/golden-tests.schema.json.
+
+family: complaint
+cases:
+  # ------------------------------------------------------------------ Stage 1 acknowledgement: 5 working days
+  - name: Complaint received on a Friday evening
+    rule: complaint.stage1.ack
+    trigger: "2026-10-16T18:00:00+01:00"
+    expect_version: 1
+    expect_due: "2026-10-23T22:59:59.999Z"
+    why: >-
+      Received Friday 16 October 2026. The weekend is skipped, so day 1 is Monday 19 October and day 5 is Friday 23
+      October. The clocks don't go back until 25 October, so the end of the day is 22:59:59.999 UTC.
+
+  - name: Complaint received the Tuesday before Christmas
+    rule: complaint.stage1.ack
+    trigger: "2026-12-22T10:00:00Z"
+    expect_version: 1
+    expect_due: "2026-12-31T23:59:59.999Z"
+    why: >-
+      Received Tuesday 22 December 2026. Day 1 is Wednesday 23 (1), 24 (2), then 25 December (Christmas Day), 26 and
+      27 (weekend) and 28 December (Boxing Day substitute) are skipped, 29 (3), 30 (4), 31 December (5).
+
+  - name: Complaint received just after midnight in summer
+    rule: complaint.stage1.ack
+    trigger: "2026-06-30T23:30:00Z"
+    expect_version: 1
+    expect_due: "2026-07-08T22:59:59.999Z"
+    why: >-
+      23:30 UTC on 30 June is 00:30 BST on Wednesday 1 July 2026 in London, so it was received on 1 July. Day 1 is
+      Thursday 2 July: 2, 3 (2), 6, 7, 8 July (5). Due by the end of Wednesday 8 July.
+
+  - name: Complaint received just before midnight in summer
+    rule: complaint.stage1.ack
+    trigger: "2026-06-30T22:30:00Z"
+    expect_version: 1
+    expect_due: "2026-07-07T22:59:59.999Z"
+    why: >-
+      22:30 UTC on 30 June is 11:30pm BST on Tuesday 30 June 2026, so it was received on 30 June. Day 1 is Wednesday
+      1 July: 1, 2, 3 (3), 6, 7 July (5). Due by the end of Tuesday 7 July.
+
+  - name: Complaint received the day before the statutory Code began
+    rule: complaint.stage1.ack
+    trigger: "2024-03-31T12:00:00+01:00"
+    expect_not_covered: not_in_force
+    why: The Code became statutory on 1 April 2024. A complaint received on Sunday 31 March 2024 is before that.
+
+  - name: Complaint received on the day the statutory Code began, Easter Monday 2024
+    rule: complaint.stage1.ack
+    trigger: "2024-04-01T10:00:00+01:00"
+    expect_version: 1
+    expect_due: "2024-04-08T22:59:59.999Z"
+    why: >-
+      Received Monday 1 April 2024, which was Easter Monday. The period starts the day after: Tuesday 2 (1), 3 (2),
+      4 (3), 5 (4), then the weekend, Monday 8 April (5). London was on BST.
+
+  - name: Complaint received the day before Good Friday 2027
+    rule: complaint.stage1.ack
+    trigger: "2027-03-24T11:00:00Z"
+    expect_version: 1
+    expect_due: "2027-04-02T22:59:59.999Z"
+    why: >-
+      Received Wednesday 24 March 2027. Day 1 is Thursday 25 March. Good Friday (26), the weekend (27, 28) and Easter
+      Monday (29) are skipped. Tuesday 30 (2), Wednesday 31 (3), Thursday 1 April (4), Friday 2 April (5). The clocks
+      went forward on 28 March, so the end of the day is 22:59:59.999 UTC.
+
+  - name: No extra time to acknowledge a stage 1 complaint
+    rule: complaint.stage1.ack
+    trigger: "2026-12-01T10:00:00Z"
+    expect_version: 1
+    expect_due: "2026-12-08T23:59:59.999Z"
+    expect_extension: { allowed: false }
+    why: >-
+      Received Tuesday 1 December 2026. Day 1 is Wednesday 2 December: 2, 3, 4 (3), 7, 8 December (5). The Code only
+      allows extensions for responses (paragraphs 6.4 and 6.15), not for acknowledgements.
+
+  # ------------------------------------------------------------------ Stage 1 response: 10 working days from acknowledgement
+  - name: Stage 1 response after acknowledgement the Monday before the clocks go back
+    rule: complaint.stage1.respond
+    trigger: "2026-10-19T09:00:00+01:00"
+    expect_version: 1
+    expect_due: "2026-11-02T23:59:59.999Z"
+    why: >-
+      Acknowledged Monday 19 October 2026. Day 1 is Tuesday 20 October: 20 to 23 October (4), 26 to 30 October (9),
+      Monday 2 November (10). London is back on GMT.
+
+  - name: Stage 1 response with the most extra time usually allowed, over Christmas
+    rule: complaint.stage1.respond
+    trigger: "2026-12-03T10:00:00Z"
+    expect_version: 1
+    expect_due: "2026-12-17T23:59:59.999Z"
+    expect_extension: { allowed: true, usual_latest_due: "2027-01-05T23:59:59.999Z" }
+    why: >-
+      Acknowledged Thursday 3 December 2026. Day 1 is Friday 4 December (1), 7 to 11 (6), 14 to 17 December (10), so
+      it's due Thursday 17 December. An extension should be no more than 10 more working days without good reason,
+      counted after the original due date: 18 (1), 21 to 24 (5), 29 to 31 December (8), then 1 January 2027 (bank
+      holiday) and the weekend are skipped, Monday 4 (9), Tuesday 5 January (10).
+
+  # ------------------------------------------------------------------ Stage 2 acknowledgement: 5 working days
+  - name: Escalation received the day before Christmas Eve
+    rule: complaint.stage2.ack
+    trigger: "2026-12-23T15:00:00Z"
+    expect_version: 1
+    expect_due: "2027-01-04T23:59:59.999Z"
+    expect_extension: { allowed: false }
+    why: >-
+      Received Wednesday 23 December 2026. Day 1 is Thursday 24 December (1). 25 to 28 December are skipped, then 29
+      (2), 30 (3), 31 (4). 1 January 2027 is a bank holiday and 2 and 3 are a weekend, so Monday 4 January is day 5. There's no extra time to acknowledge.
+
+  # ------------------------------------------------------------------ Stage 2 response: 20 working days from acknowledgement
+  - name: Stage 2 response after acknowledgement in October
+    rule: complaint.stage2.respond
+    trigger: "2026-10-19T10:00:00+01:00"
+    expect_version: 1
+    expect_due: "2026-11-16T23:59:59.999Z"
+    why: >-
+      Acknowledged Monday 19 October 2026. Day 1 is Tuesday 20 October: 20 to 23 October (4), 26 to 30 October (9),
+      2 to 6 November (14), 9 to 13 November (19), Monday 16 November (20).
+
+  - name: Stage 2 response with the most extra time usually allowed, over Christmas
+    rule: complaint.stage2.respond
+    trigger: "2026-12-07T10:00:00Z"
+    expect_version: 1
+    expect_due: "2027-01-07T23:59:59.999Z"
+    expect_extension: { allowed: true, usual_latest_due: "2027-02-04T23:59:59.999Z" }
+    why: >-
+      Acknowledged Monday 7 December 2026. Day 1 is Tuesday 8 December: 8 to 11 (4), 14 to 18 (9), 21 to 24 (13),
+      29 to 31 December (16), then 4 to 7 January 2027 (20), so it's due Thursday 7 January. An extension should be
+      no more than 20 more working days without good reason: Friday 8 January (1), 11 to 15 (6), 18 to 22 (11), 25 to
+      29 January (16), 1 to 4 February (20). Usual latest date: Thursday 4 February 2027.

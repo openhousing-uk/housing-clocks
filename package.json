@@ -1,0 +1,46 @@
+{
+  "name": "housing-clocks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "rules:build": "tsx scripts/build-rules.ts",
+    "rules:check": "tsx scripts/check-ohom.ts",
+    "validate": "tsx scripts/validate.ts && tsx scripts/build-rules.ts --check",
+    "typecheck": "tsc -p tsconfig.json && tsc -p site/tsconfig.json && pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:golden": "vitest run -c vitest.golden.config.ts",
+    "deps:check": "tsx scripts/check-packages.ts",
+    "holidays:refresh": "tsx scripts/refresh-holidays.ts",
+    "holidays:check": "tsx scripts/check-holidays.ts",
+    "build": "pnpm -r build",
+    "check": "pnpm validate && pnpm typecheck && pnpm lint && pnpm test && pnpm test:golden && pnpm deps:check && pnpm holidays:check",
+    "site:build": "tsx scripts/build-site.ts",
+    "site:check": "tsx scripts/check-site.ts",
+    "site:test": "playwright test",
+    "site:serve": "tsx scripts/serve-site.ts",
+    "check:site": "pnpm site:build && pnpm site:check && pnpm site:test",
+    "check:all": "pnpm check && pnpm build && pnpm check:site"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@openhousing/clocks": "workspace:*",
+    "@openhousing/legal-rules": "workspace:*",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.15.0",
+    "ajv": "^8.20.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.7",
+    "yaml": "^2.9.1"
+  }
+}

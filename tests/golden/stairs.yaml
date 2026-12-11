@@ -1,0 +1,167 @@
+# Golden test cases for STAIRs (Social Tenant Access to Information
+# Requirements). Every situation is made up.
+#
+# Each expect_due was worked out by hand, not by running the engine. The `why`
+# shows the working.
+#
+# These cases count 30 plain calendar days, with day 1 the day after the
+# request arrives, and don't move a deadline that falls on a weekend or bank
+# holiday. Both points are open questions (docs/decisions.md): if the answer
+# changes them, these cases change too.
+#
+# Format: schema/golden-tests.schema.json.
+
+family: stairs
+cases:
+  - name: Information request received the day before STAIRs requests begin
+    rule: stairs.request.respond
+    landlord: private_registered_providers
+    trigger: "2027-03-31T12:00:00+01:00"
+    expect_not_covered: not_in_force
+    why: Tenants can make information requests from 1 April 2027. Wednesday 31 March 2027 is the day before.
+
+  - name: Information request received on the first day of STAIRs requests
+    rule: stairs.request.respond
+    landlord: private_registered_providers
+    trigger: "2027-04-01T09:00:00+01:00"
+    expect_version: 1
+    expect_due: "2027-05-01T22:59:59.999Z"
+    expect_extension: { allowed: true, usual_latest_due: null }
+    why: >-
+      Received Thursday 1 April 2027. Day 1 is Friday 2 April. April has 30 days, so 2 to 30 April is 29 days and
+      day 30 is Saturday 1 May. It isn't moved for the weekend. London is on BST, so the end of the day is
+      22:59:59.999 UTC. More time is allowed in exceptional circumstances, with no set limit.
+
+  - name: Information request received just after midnight on 1 April 2027
+    rule: stairs.request.respond
+    landlord: private_registered_providers
+    trigger: "2027-03-31T23:30:00Z"
+    expect_version: 1
+    expect_due: "2027-05-01T22:59:59.999Z"
+    why: >-
+      23:30 UTC on 31 March is 00:30 BST on 1 April 2027 in London, so STAIRs applies. The working is the same as a
+      request later that day: day 30 is Saturday 1 May.
+
+  - name: Information request received just before midnight on 31 March 2027
+    rule: stairs.request.respond
+    landlord: private_registered_providers
+    trigger: "2027-03-31T22:30:00Z"
+    expect_not_covered: not_in_force
+    why: 22:30 UTC on 31 March is 11:30pm BST on 31 March 2027 in London, the day before STAIRs requests begin.
+
+  - name: Information request to a council landlord
+    rule: stairs.request.respond
+    landlord: local_authorities
+    trigger: "2027-04-01T09:00:00+01:00"
+    expect_not_covered: landlord_not_covered
+    why: STAIRs applies to private registered providers (housing associations), not council landlords.
+
+  - name: Information request whose 30th day is a bank holiday
+    rule: stairs.request.respond
+    landlord: private_registered_providers
+    trigger: "2027-11-27T10:00:00Z"
+    expect_version: 1
+    expect_due: "2027-12-27T23:59:59.999Z"
+    why: >-
+      Received Saturday 27 November 2027. Day 1 is Sunday 28 November; 28 to 30 November is 3 days, so 27 December is
+      day 30. That's the Christmas Day substitute bank holiday, but plain calendar days don't move.
+
+  - name: Information request whose 30th day is when the clocks go back
+    rule: stairs.request.respond
+    landlord: private_registered_providers
+    trigger: "2027-10-01T14:00:00+01:00"
+    expect_version: 1
+    expect_due: "2027-10-31T23:59:59.999Z"
+    why: >-
+      Received Friday 1 October 2027. Day 1 is Saturday 2 October, so day 30 is Sunday 31 October, the day the clocks
+      go back. The end of that day is 11:59pm GMT, which is 23:59:59.999 UTC.
+
+  - name: Review request received the day before STAIRs requests begin
+    rule: stairs.review.respond
+    landlord: private_registered_providers
+    trigger: "2027-03-31T12:00:00+01:00"
+    expect_not_covered: not_in_force
+    why: In this rule pack, review requests are covered from 1 April 2027, the same day as information requests.
+
+  - name: Review request received on the first day
+    rule: stairs.review.respond
+    landlord: private_registered_providers
+    trigger: "2027-04-01T15:00:00+01:00"
+    expect_version: 1
+    expect_due: "2027-05-01T22:59:59.999Z"
+    expect_extension: { allowed: true, usual_latest_due: null }
+    why: >-
+      Received Thursday 1 April 2027. Day 1 is Friday 2 April and day 30 is Saturday 1 May, as for an information
+      request. The review should normally be done in 30 days, but more time may be taken in some circumstances.
+
+  - name: Review request received on a bank holiday
+    rule: stairs.review.respond
+    landlord: private_registered_providers
+    trigger: "2027-05-03T11:00:00+01:00"
+    expect_version: 1
+    expect_due: "2027-06-02T22:59:59.999Z"
+    why: >-
+      Received Monday 3 May 2027 (early May bank holiday). Calendar days count it anyway. Day 1 is Tuesday 4 May;
+      4 to 31 May is 28 days, so day 30 is Wednesday 2 June.
+
+  - name: Review request to a council landlord
+    rule: stairs.review.respond
+    landlord: local_authorities
+    trigger: "2027-04-01T15:00:00+01:00"
+    expect_not_covered: landlord_not_covered
+    why: STAIRs applies to private registered providers (housing associations), not council landlords.
+
+  # ------------------------------------------------------------------ Publication scheme complaints: review in 30 calendar days, from 1 October 2026
+  - name: Publication scheme complaint received the day before the scheme began
+    rule: stairs.publication_scheme.review
+    landlord: private_registered_providers
+    trigger: "2026-09-30T12:00:00+01:00"
+    expect_not_covered: not_in_force
+    why: Publication schemes began on 1 October 2026. Wednesday 30 September 2026 is the day before.
+
+  - name: Publication scheme complaint received on the day the scheme began
+    rule: stairs.publication_scheme.review
+    landlord: private_registered_providers
+    trigger: "2026-10-01T10:00:00+01:00"
+    expect_version: 1
+    expect_due: "2026-10-31T23:59:59.999Z"
+    expect_extension: { allowed: true, usual_latest_due: null }
+    why: >-
+      Received Thursday 1 October 2026. Day 1 is Friday 2 October. October has 31 days, so 2 to 31 October is 30
+      days and day 30 is Saturday 31 October. It isn't moved for the weekend. The clocks went back on 25 October, so
+      the end of the day is 11:59pm GMT, 23:59:59.999 UTC. More time may be taken in some circumstances, with no set
+      limit.
+
+  - name: Publication scheme complaint received just after midnight on 1 October 2026
+    rule: stairs.publication_scheme.review
+    landlord: private_registered_providers
+    trigger: "2026-09-30T23:30:00Z"
+    expect_version: 1
+    expect_due: "2026-10-31T23:59:59.999Z"
+    why: >-
+      23:30 UTC on 30 September is 00:30 BST on 1 October 2026 in London, so the scheme applies. Day 30 is Saturday 31
+      October, as for a complaint later that day.
+
+  - name: Publication scheme complaint received just before midnight on 30 September 2026
+    rule: stairs.publication_scheme.review
+    landlord: private_registered_providers
+    trigger: "2026-09-30T22:30:00Z"
+    expect_not_covered: not_in_force
+    why: 22:30 UTC on 30 September is 11:30pm BST on 30 September 2026 in London, the day before the scheme began.
+
+  - name: Publication scheme complaint whose 30th day is New Year's Day
+    rule: stairs.publication_scheme.review
+    landlord: private_registered_providers
+    trigger: "2026-12-02T14:00:00Z"
+    expect_version: 1
+    expect_due: "2027-01-01T23:59:59.999Z"
+    why: >-
+      Received Wednesday 2 December 2026. Day 1 is Thursday 3 December; 3 to 31 December is 29 days, so day 30 is
+      Friday 1 January 2027. That's a bank holiday, but plain calendar days don't move.
+
+  - name: Publication scheme complaint to a council landlord
+    rule: stairs.publication_scheme.review
+    landlord: local_authorities
+    trigger: "2026-10-01T10:00:00+01:00"
+    expect_not_covered: landlord_not_covered
+    why: STAIRs applies to private registered providers (housing associations), not council landlords.

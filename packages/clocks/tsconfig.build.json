@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": ".",
+    "outDir": "dist",
+    "paths": { "@openhousing/legal-rules": ["../legal-rules/dist/src/index.d.ts"] }
+  }
+}

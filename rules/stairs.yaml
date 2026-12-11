@@ -1,0 +1,114 @@
+# STAIRs (Social Tenant Access to Information Requirements): time limits for
+# housing associations to answer tenants' information requests, reviews and
+# complaints about the publication scheme.
+# Private registered providers only, not council landlords.
+#
+# Format: schema/rule-pack.schema.json. Open questions about these rules are in
+# docs/decisions.md ("Questions for Richard").
+
+family: stairs
+title: Social Tenant Access to Information Requirements (STAIRs)
+jurisdiction: england
+
+rules:
+  - id: stairs.request.respond
+    version: 1
+    label: Respond to a tenant’s information request (STAIRs)
+    short_label: Information request
+    family: stairs
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers]
+    starts:
+      code: information_request_received
+      text: When the landlord receives the information request
+      event: the information request was received
+    duration: { value: 30, unit: calendar_days }
+    starts_next_day: true
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: true
+      condition: More time is allowed only in exceptional circumstances, such as deciding whether it’s reasonable to withhold information, or getting it from another body that manages homes for the landlord. The landlord must tell the tenant why, and when to expect a response, and respond within a reasonable time.
+      usual_limit: null
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: true
+    sources:
+      - title: "Social Tenant Access to Information Requirements: policy statement"
+        url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+        section: Chapter 2, paragraphs 18 to 21
+        ohom_register_id: rsh-stairs
+    ohom_activities: ["14.9.2", "14.9.3", "14.9.4", "14.9.5"]
+    change_note: null
+    review: null
+
+  - id: stairs.review.respond
+    version: 1
+    label: Respond to a tenant’s review request (STAIRs)
+    short_label: Information review
+    family: stairs
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers]
+    starts:
+      code: review_request_received
+      text: When the landlord receives the request for a review
+      event: the review request was received
+    duration: { value: 30, unit: calendar_days }
+    starts_next_day: true
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: true
+      condition: The review should normally be done within 30 calendar days, but more time may be needed in some circumstances.
+      usual_limit: null
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: true
+    sources:
+      - title: "Social Tenant Access to Information Requirements: policy statement"
+        url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+        section: Chapter 2, paragraphs 26 to 28
+        ohom_register_id: rsh-stairs
+    ohom_activities: ["14.9.6"]
+    change_note: null
+    review: null
+
+  - id: stairs.publication_scheme.review
+    version: 1
+    label: Review a tenant’s complaint about the publication scheme (STAIRs)
+    short_label: Publication scheme review
+    family: stairs
+    jurisdiction: england
+    applies_to:
+      landlords: [private_registered_providers]
+    starts:
+      code: publication_complaint_received
+      text: When the landlord receives a complaint that it hasn’t published information it should have
+      event: the complaint about the publication scheme was received
+    duration: { value: 30, unit: calendar_days }
+    starts_next_day: true
+    effective_from: "2026-10-01"
+    effective_to: null
+    supersedes: null
+    transition: new_triggers
+    extension:
+      allowed: true
+      condition: The review should normally be done within 30 calendar days, but more time may be taken in some circumstances. The response must tell the tenant they can go to the Housing Ombudsman.
+      usual_limit: null
+    follow_on: []
+    warn_at: [0.5, 0.8]
+    met_by_message: true
+    sources:
+      - title: "Social Tenant Access to Information Requirements: policy statement"
+        url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+        section: Chapter 1, paragraphs 5 to 8
+        ohom_register_id: rsh-stairs
+    ohom_activities: ["14.9.1", "14.9.6"]
+    change_note: null
+    review: null

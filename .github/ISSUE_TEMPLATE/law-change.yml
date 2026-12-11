@@ -1,0 +1,30 @@
+name: The law has changed
+description: A new regulation, guidance or Code that changes a deadline, or adds one.
+title: "[Law change] "
+labels: ["law change"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Link to the new law or guidance
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: When does it start?
+      placeholder: "e.g. 1 April 2027, or not confirmed yet"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes?
+      description: Which deadline, and what the new time limit, start or coverage is. Quote the paragraph if you can.
+    validations:
+      required: true
+  - type: input
+    id: watch
+    attributes:
+      label: Operating model regulation-watch issue (optional)
+      description: If the change was spotted by the Open Housing Operating Model's regulation watcher, link its issue.

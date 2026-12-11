@@ -1,0 +1,53 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Rule packs and golden tests match their schemas
+        run: pnpm validate
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Unit tests
+        run: pnpm test
+      - name: Golden tests
+        run: pnpm test:golden
+      - name: Dependency and purity check
+        run: pnpm deps:check
+      - name: Bank holidays run at least 12 months ahead
+        run: pnpm holidays:check
+      - name: Packages build
+        run: pnpm build
+      - name: Build the site and check every /v1/ file
+        run: pnpm site:build
+      - name: Install the browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Check accessibility and phone widths (Chrome and Edge's engine)
+        run: pnpm site:check --browser chromium
+      # Firefox and Safari's engine report problems without blocking a pull request,
+      # as in the operating model, until they've run cleanly for a while.
+      - name: Check accessibility and phone widths (Firefox)
+        run: pnpm site:check --browser firefox
+        continue-on-error: true
+      - name: Check accessibility and phone widths (Safari's engine, WebKit)
+        run: pnpm site:check --browser webkit
+        continue-on-error: true
+      - name: Calculator and cross-site tests
+        run: pnpm site:test

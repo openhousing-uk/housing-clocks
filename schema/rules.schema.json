@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clocks.openhousing.org.uk/schema/rules.schema.json",
+  "title": "Housing clocks rules (compiled)",
+  "description": "Every rule version from every rule pack, plus the hazard categories and the calculator's situations. Compiled from rules/*.yaml by pnpm rules:build. Published as /v1/rules.json from milestone 2: fields can be added, never renamed, removed or changed in meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "about",
+    "families",
+    "hazard_categories",
+    "rules",
+    "situations"
+  ],
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family",
+          "title",
+          "jurisdiction"
+        ],
+        "properties": {
+          "family": {
+            "$ref": "rule-pack.schema.json#/$defs/family"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "jurisdiction": {
+            "$ref": "rule-pack.schema.json#/$defs/jurisdiction"
+          }
+        }
+      }
+    },
+    "hazard_categories": {
+      "$ref": "hazard-categories.schema.json#/properties/categories"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "rule-pack.schema.json#/$defs/ruleVersion"
+      }
+    },
+    "situations": {
+      "$ref": "situations.schema.json#/properties/situations"
+    }
+  }
+}

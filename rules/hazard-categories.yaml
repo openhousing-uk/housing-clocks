@@ -1,0 +1,38 @@
+# Hazard categories, grouped from the HHSRS hazards (Schedule 1 to the HHSRS
+# (England) Regulations 2005, as rewritten from 23 June 2026) the way Awaab's
+# Law phases them. A note says when part of a category isn't covered. Rules in
+# awaab.yaml name these ids in applies_to.hazards.
+#
+# Format: schema/hazard-categories.schema.json. Never change this list without
+# a steward's agreement.
+
+categories:
+  - id: damp_mould
+    label: Damp and mould
+  - id: excess_cold
+    label: Excess cold
+  - id: excess_heat
+    label: Excess heat
+  - id: electrical
+    label: Electrical hazards
+  - id: fire_explosion
+    label: Fire and explosions
+    note: Awaab’s Law doesn’t cover a fire hazard caused by a fault in the parts of a block of flats covered by the Fire Safety Order, such as the structure, external walls, common parts and flat entrance doors.
+  - id: hot_surfaces
+    label: Flames and hot surfaces
+  - id: falls
+    label: Falls and trips
+  - id: structural_collapse
+    label: Structural collapse and falling elements
+  - id: domestic_hygiene_pests
+    label: Domestic hygiene, pests, refuse, sanitation and drainage
+  - id: carbon_monoxide_fuel
+    label: Carbon monoxide and fuel gas
+  - id: water_supply
+    label: Water supply
+  - id: entry_by_intruders
+    label: Entry by intruders
+  - id: pollutants
+    label: Asbestos, lead and other pollutants
+  - id: other
+    label: Other hazard

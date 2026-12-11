@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clocks.openhousing.org.uk/schema/hazard-categories.schema.json",
+  "title": "Housing clocks hazard categories",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categories"
+  ],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 3
+          },
+          "note": {
+            "description": "Anything people need to know about this category, such as an exclusion, in plain words.",
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    }
+  }
+}

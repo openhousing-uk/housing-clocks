@@ -1,0 +1,10 @@
+# Who is asked to review changes. See GOVERNANCE.md.
+# The last matching line wins, so the general rule comes first.
+
+# Every change: the stewards
+*                       @openhousing-uk/stewards
+
+# The rules and their tests. A legal reviewer can be added here when one comes forward, for example:
+# /rules/               @openhousing-uk/stewards @their-username
+/rules/                 @openhousing-uk/stewards
+/tests/golden/          @openhousing-uk/stewards

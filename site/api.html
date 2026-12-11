@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!--head-->
+<title>Use the rules in your own system: {{name}}</title>
+<meta name="description" content="Every rule, its sources and its hand-worked test cases, as files any system can download, cache and check itself against.">
+<link rel="canonical" href="{{url}}/api.html">
+</head>
+<body>
+<!--header:api-->
+<main id="main">
+<div class="page prose"><div class="in">
+<p class="eyebrow">{{name}}</p>
+<h1>Use the rules in your own system</h1>
+<p class="lead">Every rule, with its legal sources and hand-worked test cases, as plain files at fixed addresses. Any system can download them, whatever it’s written in: .NET, Java, Power Automate, a CRM or a spreadsheet.</p>
+
+<h2 id="files">The files</h2>
+<p>There’s no server and no sign-up. Download the files, keep a copy and check your system against them.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="files-caption">
+<table>
+<caption class="vh" id="files-caption">The published files</caption>
+<thead><tr><th scope="col">Address</th><th scope="col">What’s in it</th><th scope="col">Format</th></tr></thead>
+<tbody>
+<tr><td><a href="v1/rules.json"><code>/v1/rules.json</code></a></td><td>Every rule version, in the rule pack format, plus the hazard categories and the calculator’s situations</td><td><a href="schema/rules.schema.json">JSON Schema</a></td></tr>
+<tr><td><a href="v1/rules.csv"><code>/v1/rules.csv</code></a></td><td>One row per rule version, for spreadsheets</td><td><a href="schema/rules-csv.schema.json">JSON Schema for a row</a></td></tr>
+<tr><td><a href="v1/golden-tests.json"><code>/v1/golden-tests.json</code></a></td><td>Every golden test case, with its expected answer and why</td><td><a href="schema/golden-tests-all.schema.json">JSON Schema</a></td></tr>
+<tr><td><a href="v1/bank-holidays.json"><code>/v1/bank-holidays.json</code></a></td><td>The England and Wales bank holidays the rules and tests use, from GOV.UK</td><td><a href="schema/bank-holidays.schema.json">JSON Schema</a></td></tr>
+<tr><td><a href="v1/index.json"><code>/v1/index.json</code></a></td><td>What’s here: the project version, when it was built, each file’s address and its schema</td><td><a href="schema/index.schema.json">JSON Schema</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Any website can fetch these files from a browser, as well as from a server.</p>
+<pre><code>const rules = await fetch("{{url}}/v1/rules.json").then((r) =&gt; r.json());</code></pre>
+
+<h2 id="promise">Our promise about <code>/v1/</code></h2>
+<ul>
+<li>We may add fields, rules and test cases to the <code>/v1/</code> files.</li>
+<li>We will never rename or remove a field, or change what one means.</li>
+<li>A change that would break that promise goes in a new <code>/v2/</code>. We’ll keep <code>/v1/</code> for at least 12 months after that, and announce the change in the changelog.</li>
+</ul>
+<p>So read the files in a way that ignores fields you don’t know about.</p>
+
+<h2 id="rules">How a rule works</h2>
+<ul>
+<li><b>Versions.</b> A rule can have more than one version. Use the version in force on the London date the duty arose (the trigger): <code>effective_from</code> is the first day it applies and <code>effective_to</code> the first day it no longer does. A clock keeps that version for life.</li>
+<li><b>Time limits.</b> <code>hours</code> count straight through. <code>working_days</code> leave out weekends and bank holidays. <code>calendar_days</code> and <code>weeks</code> count every day. Day 1 is the trigger day, or the next day where <code>starts_next_day</code> is true (for working days, the first working day from then).</li>
+<li><b>The end of a day.</b> A deadline in days ends at the last moment of its last day in London: 23:59:59.999, in GMT or BST as it falls.</li>
+<li><b>Who it covers.</b> <code>applies_to</code> lists the types of landlord and, for Awaab’s Law, the hazard categories.</li>
+<li><b>Where it comes from.</b> Every version has at least one legal source with a link. <code>review</code> is empty until someone qualified has checked it.</li>
+</ul>
+
+<h2 id="testing">Check your system against the golden tests</h2>
+<p>The golden tests were worked out by hand, not by our code. Each one says why its answer is right, so you can follow it. To check your system:</p>
+<ol>
+<li>Download <code>golden-tests.json</code>, <code>rules.json</code> and <code>bank-holidays.json</code>.</li>
+<li>For each case, give your system the rule (<code>rule</code>), the start time (<code>trigger</code>) and, where given, the hazard and the type of landlord.</li>
+<li>Check it picks the same rule version (<code>expect_version</code>) and the same deadline (<code>expect_due</code>, an exact instant). Where the case has <code>expect_not_covered</code>, check your system sets no deadline, for that reason. Where it has <code>expect_extension</code>, check whether more time is allowed.</li>
+<li>Where they differ, read the case’s <code>why</code>. If you think we’re wrong, <a href="{{repository}}/issues">tell us on GitHub</a>.</li>
+</ol>
+<p>Run the tests again whenever the files change. The cases cover bank holidays, Christmas, the clocks going forward and back, and the days new rules began.</p>
+
+<h2 id="situations">Situations</h2>
+<p>The calculator offers these situations. Each has a stable id that we’ll never rename or remove. Share links use them, for example <a href="./?situation=stage-1-complaint&amp;reported=2026-12-01T10:00"><code>?situation=stage-1-complaint&amp;reported=2026-12-01T10:00</code></a>, where <code>reported</code> is in London time.</p>
+<!--situations-->
+
+<h2 id="updates">Stay up to date</h2>
+<ul>
+<li>Watch the <a href="{{repository}}/releases">releases on GitHub</a>. Each one says which rules changed.</li>
+<li>Or check <a href="v1/index.json"><code>index.json</code></a> now and then: its <code>version</code> goes up when anything changes.</li>
+</ul>
+
+<h2 id="binding">For decisions that matter, keep your own copy</h2>
+<p>If your system makes decisions that have legal effect, such as when a landlord must act, it should hold its own copy of the rules, test it against the golden tests, and update it on purpose when the rules change. Don’t fetch the files at the moment of a decision: these pages come with no promise that they’ll be up, and a rule should change in your system only after you’ve checked it.</p>
+<p>The rules haven’t yet been checked by a lawyer. Each version says whether it has. Nothing here is legal advice.</p>
+
+<h2 id="hosted-api">Would you use a hosted API?</h2>
+<p>We haven’t built one. It would be a web address that returns the same answer as the calculator, such as <code>/v1/due?situation=damp-and-mould&amp;reported=2026-12-24T16:55:00Z</code>, for tools that can call a web address but can’t run code, like Power Automate, Power Apps or a CRM.</p>
+<p>If you’d use one, <a href="{{repository}}/issues/new?template=hosted-api.yml">tell us in a GitHub issue</a> and say which tool you’d call it from. We’ll build it when a few organisations say they would.</p>
+
+<h2 id="licence">Licence</h2>
+<p>The rules, test cases and schemas are under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. You can use them for anything, including commercial systems, if you credit “Housing clocks, Open Housing”. The code is under the Apache License 2.0. The bank holidays come from GOV.UK under the Open Government Licence v3.0.</p>
+</div></div>
+</main>
+<!--footer-->
+</body>
+</html>
