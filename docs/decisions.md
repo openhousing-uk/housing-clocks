@@ -64,6 +64,7 @@ For the Open Housing connector (`openhousing-uk/connector`, its milestone 0), wh
 - **Trusted publishing, not a token.** The workflow signs in to npm with OpenID Connect, so no npm token is stored in GitHub. npm adds provenance, which shows which commit and workflow built each version. It needs npm 11.5.1 or later; the workflow installs npm 11. It runs in a GitHub environment called `npm`, so you can require a steward's approval before anything is published.
 - **The first publish.** npm's documentation doesn't say clearly whether trusted publishing can be set up for a package that has never been published. So the workflow also accepts an `NPM_TOKEN` secret in the `npm` environment, for the first publish only. Delete it afterwards.
 - **`publishConfig.provenance` is true,** so publishing by hand from a laptop fails. Packages are published only from the workflow.
+- **Fixed 14 December 2026:** the first `v0.1.1` release didn't publish, because the step that reads `NPM_TOKEN` was always skipped (a step's own `env` isn't available to its `if:`). It now checks in the shell. A release runs the workflow as it was at the tagged commit, so after the fix the `v0.1.1` release and tag were recreated on the new `main`. Nothing had reached npm, so the version didn't need to change.
 
 ## Milestone 3 decisions
 
