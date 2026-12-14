@@ -10,7 +10,7 @@ Nothing yet.
 
 No rule or deadline has changed. You don't need to run the golden tests again.
 
-- `@openhousing/legal-rules` and `@openhousing/clocks` are published on npm, with provenance. Install them with `npm install @openhousing/clocks`.
+- `@openhousing/legal-rules` and `@openhousing/clocks` are published on npm, with provenance. Each version is approved by a maintainer with two-factor authentication before it's published. Install them with `npm install @openhousing/clocks`.
 - Each package has a README, and `@openhousing/legal-rules` includes the CC BY 4.0 licence for its data.
 - A new check, `pnpm pack:check`, installs the packages as npm would publish them into an empty project and runs every golden test through them.
 
