@@ -29,7 +29,11 @@ For decisions that have legal effect, keep your own copy of the rules and test i
 
 ## I want to use the code
 
-Two TypeScript packages, with no runtime dependencies beyond each other. They aren't on npm yet.
+Two TypeScript packages on npm, with no runtime dependencies beyond each other. You need Node 22 or later.
+
+```bash
+npm install @openhousing/clocks
+```
 
 - **`@openhousing/legal-rules`** ([packages/legal-rules](packages/legal-rules)): every rule version as data, with its sources, dates in force and who it covers.
 - **`@openhousing/clocks`** ([packages/clocks](packages/clocks)): the engine. It works in London time, counts working days, bank holidays and clock changes, and explains each deadline step by step. It's pure: you pass in the time and the bank holidays.
@@ -48,6 +52,7 @@ if (result.status === "due") console.log(result.deadline.due.text); // Tuesday 1
 ```bash
 pnpm install
 pnpm check            # schemas, types, lint, unit and golden tests, purity and bank holidays
+pnpm build && pnpm pack:check   # the packages as npm would publish them, installed and tested
 pnpm site:build       # builds the calculator and the /v1/ files into _site/, and checks them
 pnpm site:serve       # serves _site/ at http://127.0.0.1:4173/
 pnpm exec playwright install chromium

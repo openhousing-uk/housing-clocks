@@ -5,6 +5,7 @@
 // - Package code imports nothing else (no node: modules, no other packages).
 // - Package code is pure: no clock reads, randomness, network or process access.
 // - No date or duration is written into package code: they live in rules/*.yaml.
+// - legal-rules' copy of LICENSE-DATA (published with its data) matches the root one.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { ROOT } from "./lib/packs.js";
@@ -57,6 +58,10 @@ for (const [name, { dir, allowed }] of Object.entries(PACKAGES)) {
     if (date) problems.push(`${where} has a hard-coded date (${date[0]}): put it in rules/*.yaml`);
     if (DURATION.test(code)) problems.push(`${where} has a hard-coded duration: put it in rules/*.yaml`);
   }
+}
+
+if (readFileSync(join(ROOT, "packages/legal-rules/LICENSE-DATA"), "utf8") !== readFileSync(join(ROOT, "LICENSE-DATA"), "utf8")) {
+  problems.push("packages/legal-rules/LICENSE-DATA should be a copy of LICENSE-DATA");
 }
 
 if (problems.length) {

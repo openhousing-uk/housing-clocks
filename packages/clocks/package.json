@@ -1,23 +1,46 @@
 {
   "name": "@openhousing/clocks",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "Works out when a legal deadline for a social landlord in England is due, in London time.",
   "license": "Apache-2.0",
+  "keywords": [
+    "housing",
+    "social-housing",
+    "awaabs-law",
+    "complaint-handling-code",
+    "england",
+    "deadlines",
+    "working-days",
+    "bank-holidays"
+  ],
+  "homepage": "https://clocks.openhousing.org.uk/",
+  "bugs": "https://github.com/openhousing-uk/housing-clocks/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openhousing-uk/housing-clocks.git",
+    "directory": "packages/clocks"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "data"
   ],
   "publishConfig": {
+    "access": "public",
+    "provenance": true,
     "exports": {
       ".": {
         "types": "./dist/src/index.d.ts",
         "default": "./dist/src/index.js"
-      }
+      },
+      "./package.json": "./package.json"
     }
   },
   "dependencies": {
