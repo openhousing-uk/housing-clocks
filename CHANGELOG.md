@@ -6,6 +6,14 @@ All notable changes are recorded here. Versions follow the rules in [GOVERNANCE.
 
 Nothing yet.
 
+## 0.1.1: the packages on npm
+
+No rule or deadline has changed. You don't need to run the golden tests again.
+
+- `@openhousing/legal-rules` and `@openhousing/clocks` are published on npm, with provenance. Install them with `npm install @openhousing/clocks`.
+- Each package has a README, and `@openhousing/legal-rules` includes the CC BY 4.0 licence for its data.
+- A new check, `pnpm pack:check`, installs the packages as npm would publish them into an empty project and runs every golden test through them.
+
 ## 0.1.0: first release
 
 The first release of Housing clocks: the legal deadlines social landlords in England must meet, as data, an engine and a calculator. No rule has yet been checked by a lawyer.

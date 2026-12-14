@@ -48,12 +48,14 @@ The `/v1/` files keep their own promise whatever the version number: fields are 
 
 ### Publishing a release
 
-1. Update `version` in `package.json` and in both packages' `package.json` files.
+1. Update `version` in `package.json` and in both packages' `package.json` files. They always have the same version.
 2. Move the "Unreleased" notes in `CHANGELOG.md` under the new version and date. Say which rules changed, so people checking their own systems know to run the golden tests again.
 3. Merge to `main`. The site and `/v1/` files are published automatically.
-4. Create a GitHub release with a tag such as `v0.1.0`. The release workflow attaches the `/v1/` files to it.
+4. Create a GitHub release with a tag such as `v0.1.1`. Two workflows run:
+   - **Attach the published files** attaches the `/v1/` files to the release.
+   - **Publish the packages to npm** checks everything again and publishes `@openhousing/legal-rules` and `@openhousing/clocks` to npm, with provenance. If the `npm` environment asks for approval, a steward approves it in the Actions tab.
 
-Publishing the packages to npm is a separate decision for the stewards.
+Nobody publishes to npm by hand. The workflow signs in to npm with trusted publishing, so no npm token is kept. Projects that depend on the packages, such as Housing updates and the Open Housing connector, move to a new version with their own pull request.
 
 ## Protecting the main branch
 

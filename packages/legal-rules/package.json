@@ -1,23 +1,45 @@
 {
   "name": "@openhousing/legal-rules",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "Legal deadlines for social landlords in England, as versioned data with their sources.",
   "license": "Apache-2.0 AND CC-BY-4.0",
+  "keywords": [
+    "housing",
+    "social-housing",
+    "awaabs-law",
+    "complaint-handling-code",
+    "england",
+    "legal-deadlines"
+  ],
+  "homepage": "https://clocks.openhousing.org.uk/",
+  "bugs": "https://github.com/openhousing-uk/housing-clocks/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openhousing-uk/housing-clocks.git",
+    "directory": "packages/legal-rules"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "data"
+    "data",
+    "LICENSE-DATA"
   ],
   "publishConfig": {
+    "access": "public",
+    "provenance": true,
     "exports": {
       ".": {
         "types": "./dist/src/index.d.ts",
         "default": "./dist/src/index.js"
-      }
+      },
+      "./package.json": "./package.json"
     }
   },
   "scripts": {

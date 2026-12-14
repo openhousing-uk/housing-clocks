@@ -52,6 +52,19 @@ Nothing below was changed without your agreement. On 11 December 2026 you answer
 
 Like every rule, they have `review: null` until someone qualified checks them (question 15). Their follow-ons were widened on 11 December 2026 (question 17).
 
+## Publishing to npm (14 December 2026)
+
+For the Open Housing connector (`openhousing-uk/connector`, its milestone 0), which needs the packages from npm. You agreed on 14 December 2026 to publish them under the `openhousing` organisation on npm.
+
+- **Both packages are public,** version 0.1.1. It's a patch release: no rule or deadline changes, only how the packages are built and published. `v0.1.0` was tagged before there was an npm workflow, so the first npm release is `v0.1.1`.
+- **What's published:** the JavaScript and type declarations in `dist/`, the data, a README and the licences. `legal-rules` includes `LICENSE-DATA` (CC BY 4.0), because its data is under that licence. `pnpm pack` swaps in `publishConfig.exports` (pointing at `dist/`) and turns `workspace:*` into the exact version, so `@openhousing/clocks` 0.1.1 depends on exactly `@openhousing/legal-rules` 0.1.1. They're released together.
+- **`./package.json` is exported,** so a project using the packages can read their version (Housing updates shows it on its page).
+- **`pnpm pack:check`** packs both packages, checks what's in them, installs them into an empty project with npm, typechecks against them, and runs all 76 golden tests through the installed `answer()`. It runs on every pull request, and before every publish.
+- **`.github/workflows/npm.yml`** publishes when a steward publishes a GitHub release. It runs every check, checks the tag matches all three versions, runs `pnpm pack:check`, then publishes `legal-rules` and then `clocks`. A version already on npm is skipped, so it's safe to run again.
+- **Trusted publishing, not a token.** The workflow signs in to npm with OpenID Connect, so no npm token is stored in GitHub. npm adds provenance, which shows which commit and workflow built each version. It needs npm 11.5.1 or later; the workflow installs npm 11. It runs in a GitHub environment called `npm`, so you can require a steward's approval before anything is published.
+- **The first publish.** npm's documentation doesn't say clearly whether trusted publishing can be set up for a package that has never been published. So the workflow also accepts an `NPM_TOKEN` secret in the `npm` environment, for the first publish only. Delete it afterwards.
+- **`publishConfig.provenance` is true,** so publishing by hand from a laptop fails. Packages are published only from the workflow.
+
 ## Milestone 3 decisions
 
 - **README** is written for three readers in the spec's order: someone who wants a deadline, someone checking their own system, and someone using the code.
@@ -177,4 +190,4 @@ The spec now adds the `/v1/` static files, `answer()` and `api.html` to mileston
 
 ### Packages
 
-- During development, each package's `exports` points at its TypeScript source, so tests and scripts need no build step. `publishConfig.exports` points at `dist/`, for when you decide to publish. `pnpm build` writes plain JavaScript and type declarations to each package's `dist/`.
+- During development, each package's `exports` points at its TypeScript source, so tests and scripts need no build step. `publishConfig.exports` points at `dist/`, which is what's published (see "Publishing to npm"). `pnpm build` writes plain JavaScript and type declarations to each package's `dist/`.

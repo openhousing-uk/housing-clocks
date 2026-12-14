@@ -54,6 +54,7 @@ Every pull request runs these. To run them yourself:
 pnpm install
 pnpm check                              # schemas, types, lint, unit and golden tests, purity, bank holidays
 pnpm build                              # the packages build
+pnpm pack:check                         # the packages as npm would publish them, installed and run through every golden test
 pnpm exec playwright install chromium
 pnpm check:site                         # builds the site and /v1/, then accessibility, phone widths and browser tests
 ```

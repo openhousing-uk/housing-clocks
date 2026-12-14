@@ -1,6 +1,6 @@
 {
   "name": "housing-clocks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -19,13 +19,14 @@
     "holidays:refresh": "tsx scripts/refresh-holidays.ts",
     "holidays:check": "tsx scripts/check-holidays.ts",
     "build": "pnpm -r build",
+    "pack:check": "tsx scripts/check-pack.ts",
     "check": "pnpm validate && pnpm typecheck && pnpm lint && pnpm test && pnpm test:golden && pnpm deps:check && pnpm holidays:check",
     "site:build": "tsx scripts/build-site.ts",
     "site:check": "tsx scripts/check-site.ts",
     "site:test": "playwright test",
     "site:serve": "tsx scripts/serve-site.ts",
     "check:site": "pnpm site:build && pnpm site:check && pnpm site:test",
-    "check:all": "pnpm check && pnpm build && pnpm check:site"
+    "check:all": "pnpm check && pnpm build && pnpm pack:check && pnpm check:site"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
