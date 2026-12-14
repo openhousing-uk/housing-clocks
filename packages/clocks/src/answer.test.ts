@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SITUATIONS } from "@openhousing/legal-rules";
 import { AnswerInputError, answer, answerText } from "./answer.js";
-import { londonClock, londonInstant } from "./time.js";
+import { londonClock, londonInstant, londonInstants } from "./time.js";
 
 const at = (iso: string) => new Date(iso);
 
@@ -108,6 +108,28 @@ describe("London local time", () => {
   });
   it("reads a time skipped when the clocks go forward as GMT", () => {
     expect(londonInstant("2027-03-28", "01:30").toISOString()).toBe("2027-03-28T01:30:00.000Z");
+  });
+  it("gives every instant a London time names: usually one", () => {
+    expect(londonInstants("2026-12-24", "16:55").map((d) => d.toISOString())).toEqual(["2026-12-24T16:55:00.000Z"]);
+    expect(londonInstants("2026-07-01", "09:00").map((d) => d.toISOString())).toEqual(["2026-07-01T08:00:00.000Z"]);
+  });
+  it("gives both instants, BST first, of a time that happens twice when the clocks go back", () => {
+    // 25 October 2026: at 2am BST the clocks go back to 1am GMT, so 01:30 happens at 00:30 UTC and again at 01:30 UTC.
+    expect(londonInstants("2026-10-25", "01:30").map((d) => d.toISOString())).toEqual(["2026-10-25T00:30:00.000Z", "2026-10-25T01:30:00.000Z"]);
+    // The edges of the repeated hour: 00:59 and 02:00 happen once.
+    expect(londonInstants("2026-10-25", "00:59").map((d) => d.toISOString())).toEqual(["2026-10-24T23:59:00.000Z"]);
+    expect(londonInstants("2026-10-25", "02:00").map((d) => d.toISOString())).toEqual(["2026-10-25T02:00:00.000Z"]);
+  });
+  it("gives none for a time skipped when the clocks go forward", () => {
+    // 28 March 2027: at 1am GMT the clocks go forward to 2am BST, so 01:00 to 01:59 never happen.
+    expect(londonInstants("2027-03-28", "01:30")).toEqual([]);
+    expect(londonInstants("2027-03-28", "01:00")).toEqual([]);
+    expect(londonInstants("2027-03-28", "02:00").map((d) => d.toISOString())).toEqual(["2027-03-28T01:00:00.000Z"]);
+  });
+  it("agrees with londonInstant on its first instant", () => {
+    for (const [date, time] of [["2026-12-24", "16:55"], ["2026-07-01", "09:00"], ["2026-10-25", "01:30"]] as const) {
+      expect(londonInstants(date, time)[0]).toEqual(londonInstant(date, time));
+    }
   });
   it("gives the London time of day", () => {
     expect(londonClock(at("2026-07-01T08:05:00Z"))).toBe("09:05");

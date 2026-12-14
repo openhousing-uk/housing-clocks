@@ -68,6 +68,11 @@ For the Open Housing connector (`openhousing-uk/connector`, its milestone 0), wh
 - **The workflow can be run by hand** for a tag ("Run workflow" in the Actions tab), so a fix to it no longer means deleting and recreating the release.
 - **Fixed 14 December 2026:** the first `v0.1.1` release didn't publish, because the step that reads `NPM_TOKEN` was always skipped (a step's own `env` isn't available to its `if:`). It now checks in the shell. A release runs the workflow as it was at the tagged commit, so after the fix the `v0.1.1` release and tag were recreated on the new `main`. Nothing had reached npm, so the version didn't need to change.
 
+## Every instant a London time names (0.1.2, 14 December 2026)
+
+- **`londonInstants(date, time)`,** beside `londonInstant`. The Open Housing connector must refuse a London time that's ambiguous, instead of guessing, and was working that out itself. London time belongs here, so the helper moved here. `londonInstant` is unchanged, so no answer changes.
+- **Both packages go to 0.1.2,** though `legal-rules` hasn't changed: they're always released together, and the npm workflow checks every version matches the tag. This release also tests trusted publishing for both packages.
+
 ## Milestone 3 decisions
 
 - **README** is written for three readers in the spec's order: someone who wants a deadline, someone checking their own system, and someone using the code.

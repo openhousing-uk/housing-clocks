@@ -6,6 +6,13 @@ All notable changes are recorded here. Versions follow the rules in [GOVERNANCE.
 
 Nothing yet.
 
+## 0.1.2: every instant a London time names
+
+No rule or deadline has changed. You don't need to run the golden tests again.
+
+- `@openhousing/clocks` has a new helper, `londonInstants(date, time)`. It gives every instant a London date and time names: usually one, two when the clocks go back and the time happens twice, and none when the clocks go forward and the time is skipped. `londonInstant` still gives the first (or reads a skipped time as GMT), as the calculator does. The new helper lets a system ask which time someone meant instead. The Open Housing connector needs it.
+- `@openhousing/legal-rules` hasn't changed. It's released at 0.1.2 too, because the two packages are always released together.
+
 ## 0.1.1: the packages on npm
 
 No rule or deadline has changed. You don't need to run the golden tests again.

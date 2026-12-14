@@ -65,6 +65,22 @@ export function londonInstant(date: string, time: string): Date {
   return new Date(asUtc);
 }
 
+/**
+ * Every instant a London date and time ("2026-10-25", "01:30") names, earliest
+ * first. Usually one. Two when the clocks go back and the time happens twice
+ * (BST, then GMT). None when the clocks go forward and the time is skipped.
+ * Use it to ask which time someone meant, rather than guess as londonInstant does.
+ */
+export function londonInstants(date: string, time: string): Date[] {
+  const [y, m, d] = date.split("-").map(Number) as [number, number, number];
+  const [h, mi] = time.split(":").map(Number) as [number, number];
+  const asUtc = Date.UTC(y, m - 1, d, h, mi);
+  // London is UTC+1 (BST) or UTC (GMT): keep the readings London's clock agrees with.
+  return [asUtc - 60 * 60_000, asUtc]
+    .map((t) => new Date(t))
+    .filter((t) => londonDate(t) === date && londonClock(t) === time);
+}
+
 /** "16:55": the London time of day of an instant, in 24-hour form. */
 export function londonClock(d: Date): string {
   const f = londonFields(d);

@@ -18,7 +18,7 @@ export {
   type ClockSnapshot, type ClockState, type ClockText,
 } from "./engine.js";
 export { explainDue, type Explanation } from "./explain.js";
-export { londonDate, londonMidnight, endOfLondonDay, addDays, londonInstant, londonClock } from "./time.js";
+export { londonDate, londonMidnight, endOfLondonDay, addDays, londonInstant, londonInstants, londonClock } from "./time.js";
 export {
   answer, answerText, fromNow, durationText, AnswerInputError, ANSWER_FORMAT, NOT_LEGAL_ADVICE, NOT_REVIEWED,
   type Answer, type AnswerOptions, type AnswerResult, type NotCovered, type Deadline, type FollowOn, type When, type RuleRef, type SourceRef,
